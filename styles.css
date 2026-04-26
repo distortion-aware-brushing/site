@@ -151,8 +151,7 @@ h3 {
 .ctaRow,
 .citationActions,
 .subActions,
-.footerLinks,
-.heroFacts {
+.footerLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -160,17 +159,6 @@ h3 {
 
 .ctaRow {
   margin-top: 28px;
-}
-
-.heroFacts {
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.heroFacts span {
-  padding: 9px 12px;
-  border: 1px solid var(--line);
 }
 
 .button {
@@ -214,36 +202,14 @@ h3 {
   text-transform: uppercase;
 }
 
-.iframeShell {
-  position: relative;
-  aspect-ratio: 98 / 85;
-  overflow: hidden;
+.previewLink {
+  display: block;
   background: #fff;
 }
 
-.iframeShell img {
-  position: absolute;
-  inset: 0;
+.previewLink img {
   width: 100%;
-  height: 100%;
-}
-
-.iframeShell img {
-  object-fit: cover;
-  transition: opacity 220ms ease;
-  z-index: 2;
-}
-
-.iframeShell iframe {
-  position: absolute;
-  border: 0;
-  transform-origin: top left;
-  background: #fff;
-}
-
-.iframeShell.is-live img {
-  opacity: 0;
-  pointer-events: none;
+  height: auto;
 }
 
 .subActions {
