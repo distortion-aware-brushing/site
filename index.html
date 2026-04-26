@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,10 +32,8 @@
       <div class="inner headerRow">
         <a class="wordmark" href="./">Distortion-aware brushing</a>
         <nav class="sectionNav" aria-label="Section navigation">
-          <a href="#intro">Overview</a>
-          <a href="#workflow">Workflow</a>
+          <a href="#intro">Why</a>
           <a href="#repositories">Repositories</a>
-          <a href="#paper">Paper</a>
           <a href="#citation">BibTeX</a>
         </nav>
       </div>
@@ -48,8 +46,15 @@
             <p class="eyebrow">IEEE TVCG 2026</p>
             <h1>Distortion-aware brushing</h1>
             <p class="lede">
-              projection distortion 때문에 unreliable해지기 쉬운 multidimensional cluster analysis를,
-              continuous relocation 기반 brushing으로 더 신뢰 가능하게 만드는 interaction technique입니다.
+              An interaction technique for more reliable cluster analysis in multidimensional projections by continuously relocating points during hover and brushing.
+            </p>
+            <p class="heroMeta">
+              Published as <em>Distortion-Aware Brushing for Reliable Cluster Analysis in Multidimensional Projections</em>,
+              IEEE Transactions on Visualization and Computer Graphics, 32(2), 2026, pp. 2165-2182.
+              The paper reports a 24-participant user study and two use cases.
+              <a href="https://doi.org/10.1109/TVCG.2025.3615314" target="_blank" rel="noreferrer">DOI</a>
+              <span class="metaDivider">/</span>
+              <a href="https://www.hyeonjeon.com/assets/pdf/jeon25tvcg3.pdf" target="_blank" rel="noreferrer">PDF</a>
             </p>
             <div class="ctaRow" aria-label="Primary links">
               <a class="button primary" href="https://distortion-aware-brushing.github.io/demo/" target="_blank" rel="noreferrer">
@@ -65,7 +70,7 @@
             <div class="heroFacts" aria-label="Key facts">
               <span>24-participant user study</span>
               <span>HD (n x m) + LD (n x 2)</span>
-              <span>Demo and library split available</span>
+              <span>GitHub Pages demo and library split</span>
             </div>
           </div>
 
@@ -104,106 +109,19 @@
         <div class="inner">
           <div class="sectionHeading">
             <p class="eyebrow">Why</p>
-            <h2>왜 기존 2D brushing만으로는 충분하지 않은가</h2>
+            <h2>Why brushing on projections is hard</h2>
           </div>
           <div class="copyGrid">
             <p>
-              multidimensional projection은 원래의 high-dimensional structure를 2D에 압축하는 과정에서 distortion을
-              만들 수 있습니다. 그래서 2D에서 가까워 보이는 점이 원래 MD space에서는 멀 수도 있고, 반대로 MD에서
-              가까운 이웃이 projection에서는 떨어져 보일 수도 있습니다.
+              A multidimensional projection compresses high-dimensional structure into a 2D layout, and that layout can be misleading for cluster analysis. Points that look nearby on screen may be far apart in the original data space, while true neighbors in the high-dimensional space may appear split across the projection.
             </p>
             <p>
-              Distortion-aware brushing은 이 문제를 interaction 중에 직접 다룹니다. 사용자가 hover하고 brush를
-              진행하는 동안, brushed points 주변의 local structure를 바탕으로 points를 지속적으로 relocation해서
-              visual cluster가 MD cluster를 더 faithfully reflect하도록 만듭니다.
+              Distortion-aware brushing addresses that reliability problem during interaction itself. Instead of treating the current 2D arrangement as fixed truth, it continuously relocates points around the brushed set so the visible cluster better reflects the underlying multidimensional structure.
             </p>
           </div>
-          <div class="termGrid">
-            <article class="termCard">
-              <h3>Missing neighbors</h3>
-              <p>MD space에서는 가깝지만 projection에서 갈라져 보이는 경우입니다.</p>
-            </article>
-            <article class="termCard">
-              <h3>False neighbors</h3>
-              <p>Projection에서는 가까워 보이지만 MD space에서는 멀리 있는 경우입니다.</p>
-            </article>
-            <article class="termCard">
-              <h3>Continuous relocation</h3>
-              <p>Brushing 과정에서 points를 동적으로 재배치해 cluster boundary를 더 신뢰 가능하게 만듭니다.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="values">
-        <div class="inner">
-          <div class="sectionHeading">
-            <p class="eyebrow">What it enables</p>
-            <h2>핵심 가치</h2>
-          </div>
-          <div class="valueGrid">
-            <article class="valueCard">
-              <h3>MD clusters를 더 faithfully reflect</h3>
-              <p>visual 2D cluster가 underlying MD cluster composition을 더 잘 반영하게 유도합니다.</p>
-            </article>
-            <article class="valueCard">
-              <h3>Distortion에 robust</h3>
-              <p>projection quality가 충분히 좋지 않은 경우에도 brushing decision을 덜 brittle하게 만듭니다.</p>
-            </article>
-            <article class="valueCard">
-              <h3>Non-trivial-shaped clusters</h3>
-              <p>fixed convex region에 덜 묶여 arbitrary cluster shape를 점진적으로 탐색할 수 있습니다.</p>
-            </article>
-            <article class="valueCard">
-              <h3>Single-hyperparameter workflow</h3>
-              <p>복잡한 parameter surface 대신 practical interaction flow를 유지합니다.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="workflow">
-        <div class="inner">
-          <div class="sectionHeading">
-            <p class="eyebrow">Workflow</p>
-            <h2>사용 흐름</h2>
-          </div>
-          <div class="pipeline">
-            <div class="step">
-              <span class="stepLabel">1</span>
-              <h3>Input</h3>
-              <p><code>HD (n x m)</code>와 <code>LD (n x 2)</code>를 준비합니다.</p>
-            </div>
-            <div class="stepArrow">-&gt;</div>
-            <div class="step">
-              <span class="stepLabel">2</span>
-              <h3>Preprocessing</h3>
-              <p><code>@dabrush/preprocess-js</code> 또는 <code>dabrush-preprocess</code>가 SNN 기반 dataset을 만듭니다.</p>
-            </div>
-            <div class="stepArrow">-&gt;</div>
-            <div class="step">
-              <span class="stepLabel">3</span>
-              <h3>DAB dataset</h3>
-              <p><code>@dabrush/schema</code>가 공유하는 format으로 similarity와 KNN graph를 전달합니다.</p>
-            </div>
-            <div class="stepArrow">-&gt;</div>
-            <div class="step">
-              <span class="stepLabel">4</span>
-              <h3>Interaction</h3>
-              <p><code>@dabrush/engine</code>와 <code>@dabrush/web</code>가 brushing interaction과 rendering을 담당합니다.</p>
-            </div>
-          </div>
-
-          <div class="noteBlock">
-            <p>
-              projection generation은 이 split의 범위 밖입니다. PCA, UMAP, t-SNE, 또는 다른 layout method로 이미 계산된
-              <code>ld</code>를 넣는 구조입니다.
-            </p>
-            <p>
-              가장 쉬운 시작점은 <code>@dabrush/web</code>입니다. browser에서 raw HD/LD arrays, JSON, CSV를 직접 받아서
-              demo와 같은 interaction path를 만들 수 있습니다.
-            </p>
-          </div>
+          <p class="inlineNote">
+            In paper terms, the main failure modes are <strong>missing neighbors</strong> and <strong>false neighbors</strong>. Distortion-aware brushing handles both through continuous relocation during hover and brushing.
+          </p>
         </div>
       </section>
 
@@ -211,110 +129,43 @@
         <div class="inner">
           <div class="sectionHeading">
             <p class="eyebrow">Repositories</p>
-            <h2>현재 공개된 구성</h2>
+            <h2>Project repositories</h2>
           </div>
-          <div class="repoGrid">
-            <article class="repoCard">
-              <div>
-                <h3>@dabrush/web</h3>
-                <p>Canvas and React web library. 대부분의 사용자는 여기서 시작하면 됩니다.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/web" target="_blank" rel="noreferrer">web</a>
-            </article>
-            <article class="repoCard">
-              <div>
-                <h3>@dabrush/preprocess-js</h3>
-                <p>Browser-friendly preprocessing for aligned HD/LD data.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/preprocess-js" target="_blank" rel="noreferrer">preprocess-js</a>
-            </article>
-            <article class="repoCard">
-              <div>
-                <h3>dabrush-preprocess</h3>
-                <p>Large dataset preprocessing for Python and CLI workflows.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/preprocess-py" target="_blank" rel="noreferrer">preprocess-py</a>
-            </article>
-            <article class="repoCard">
-              <div>
-                <h3>@dabrush/engine</h3>
-                <p>DOM-free brushing state machine for custom renderers and integrations.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/engine" target="_blank" rel="noreferrer">engine</a>
-            </article>
-            <article class="repoCard">
-              <div>
-                <h3>@dabrush/schema</h3>
-                <p>Shared types and runtime validation for the DAB dataset contract.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/schema" target="_blank" rel="noreferrer">schema</a>
-            </article>
-            <article class="repoCard">
-              <div>
-                <h3>dab-demo</h3>
-                <p>300-point Fashion-MNIST demo deployed on GitHub Pages.</p>
-              </div>
-              <a href="https://github.com/distortion-aware-brushing/demo" target="_blank" rel="noreferrer">demo</a>
-            </article>
-          </div>
+          <p class="sectionLead">
+            The project is split into small repositories so preprocessing, runtime logic, web integration, and the public demo can evolve independently.
+          </p>
+          <ul class="repoList">
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/web" target="_blank" rel="noreferrer"><code>@dabrush/web</code></a>
+              <span>Integrated Canvas and React web library. This is the main entry point for most users.</span>
+            </li>
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/preprocess-js" target="_blank" rel="noreferrer"><code>@dabrush/preprocess-js</code></a>
+              <span>Browser-friendly preprocessing for aligned HD and LD data.</span>
+            </li>
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/preprocess-py" target="_blank" rel="noreferrer"><code>dabrush-preprocess</code></a>
+              <span>Python package and CLI for heavier preprocessing workloads.</span>
+            </li>
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/engine" target="_blank" rel="noreferrer"><code>@dabrush/engine</code></a>
+              <span>DOM-free brushing state machine for custom renderers and integrations.</span>
+            </li>
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/schema" target="_blank" rel="noreferrer"><code>@dabrush/schema</code></a>
+              <span>Shared dataset contract and runtime validation.</span>
+            </li>
+            <li>
+              <a href="https://github.com/distortion-aware-brushing/demo" target="_blank" rel="noreferrer"><code>dab-demo</code></a>
+              <span>300-point Fashion-MNIST demo deployed on GitHub Pages.</span>
+            </li>
+          </ul>
           <p class="sectionFoot">
             Organization:
             <a href="https://github.com/orgs/distortion-aware-brushing/repositories" target="_blank" rel="noreferrer">
               github.com/orgs/distortion-aware-brushing/repositories
             </a>
           </p>
-        </div>
-      </section>
-
-      <section class="band" id="paper">
-        <div class="inner paperGrid">
-          <div class="paperText">
-            <div class="sectionHeading">
-              <p class="eyebrow">Paper</p>
-              <h2>Distortion-Aware Brushing for Reliable Cluster Analysis in Multidimensional Projections</h2>
-            </div>
-            <p>
-              Hyeon Jeon, Michaël Aupetit, Soohyun Lee, Kwon Ko, Youngtaek Kim, Ghulam Jilani Quadri, Jinwook Seo
-            </p>
-            <dl class="paperMeta">
-              <div>
-                <dt>Journal</dt>
-                <dd>IEEE Transactions on Visualization and Computer Graphics</dd>
-              </div>
-              <div>
-                <dt>Year</dt>
-                <dd>2026</dd>
-              </div>
-              <div>
-                <dt>Volume / Number</dt>
-                <dd>32 / 2</dd>
-              </div>
-              <div>
-                <dt>Pages</dt>
-                <dd>2165-2182</dd>
-              </div>
-              <div>
-                <dt>DOI</dt>
-                <dd><a href="https://doi.org/10.1109/TVCG.2025.3615314" target="_blank" rel="noreferrer">10.1109/TVCG.2025.3615314</a></dd>
-              </div>
-              <div>
-                <dt>PDF</dt>
-                <dd><a href="https://www.hyeonjeon.com/assets/pdf/jeon25tvcg3.pdf" target="_blank" rel="noreferrer">Open PDF</a></dd>
-              </div>
-            </dl>
-            <p>
-              논문은 conventional brushing이 projection distortion 때문에 MD cluster analysis를 왜곡할 수 있다는 점을
-              지적하고, hover-triggered inspection과 brushing-time relocation을 결합해 더 reliable한 cluster extraction을
-              가능하게 하는 interaction design을 제안합니다.
-            </p>
-          </div>
-          <figure class="paperFigure">
-            <img src="./assets/paper-figure-1.png" alt="Comparison between previous brushing techniques and Distortion-aware brushing" />
-            <figcaption>
-              Figure 1 crop. 기존 brushing은 continuous 2D region에 의존하고, Distortion-aware brushing은 relocation을
-              통해 MD structure를 더 잘 반영합니다.
-            </figcaption>
-          </figure>
         </div>
       </section>
 

@@ -77,9 +77,7 @@ pre {
 
 .sectionNav a:hover,
 .footerLinks a:hover,
-.repoCard a:hover,
-.sectionFoot a:hover,
-.paperMeta a:hover {
+.sectionFoot a:hover {
   text-decoration: underline;
 }
 
@@ -134,6 +132,20 @@ h3 {
   font-size: 18px;
   color: var(--muted);
   max-width: 40ch;
+}
+
+.heroMeta {
+  margin-top: 18px;
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+.heroMeta a {
+  text-decoration: underline;
+}
+
+.metaDivider {
+  margin: 0 8px;
 }
 
 .ctaRow,
@@ -204,24 +216,29 @@ h3 {
 
 .iframeShell {
   position: relative;
-  aspect-ratio: 1280 / 840;
+  aspect-ratio: 98 / 85;
   overflow: hidden;
   background: #fff;
 }
 
-.iframeShell img,
-.iframeShell iframe {
+.iframeShell img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
 }
 
 .iframeShell img {
   object-fit: cover;
   transition: opacity 220ms ease;
   z-index: 2;
+}
+
+.iframeShell iframe {
+  position: absolute;
+  border: 0;
+  transform-origin: top left;
+  background: #fff;
 }
 
 .iframeShell.is-live img {
@@ -251,147 +268,49 @@ h3 {
 
 .copyGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
-.termGrid,
-.valueGrid,
-.repoGrid {
-  display: grid;
-  gap: 16px;
-}
-
-.termGrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.valueGrid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.repoGrid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.termCard,
-.valueCard,
-.repoCard,
-.noteBlock,
-.paperFigure,
 .citationBlock {
   border: 1px solid var(--line);
 }
 
-.termCard,
-.valueCard {
-  padding: 18px;
-  display: grid;
-  gap: 10px;
+.inlineNote {
+  max-width: 76ch;
+  color: var(--muted);
 }
 
-.repoCard {
-  padding: 18px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: start;
+.sectionLead {
+  max-width: 70ch;
+  margin-bottom: 18px;
+  color: var(--muted);
 }
 
-.repoCard a {
-  border: 1px solid var(--line);
-  min-width: 112px;
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 600;
+.repoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.repoList li {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.repoList a {
+  font-weight: 700;
+}
+
+.repoList span {
+  color: var(--muted);
 }
 
 .sectionFoot {
   margin-top: 18px;
-  color: var(--muted);
-}
-
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch;
-}
-
-.step,
-.stepArrow {
-  border: 1px solid var(--line);
-  min-height: 168px;
-}
-
-.step {
-  padding: 18px;
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-
-.stepArrow {
-  display: none;
-}
-
-.stepLabel {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.noteBlock {
-  margin-top: 16px;
-  padding: 18px;
-}
-
-.paperGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 470px;
-  gap: 22px;
-  align-items: start;
-}
-
-.paperText {
-  display: grid;
-  gap: 18px;
-}
-
-.paperMeta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-}
-
-.paperMeta div {
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.paperMeta dt {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.paperFigure {
-  padding: 14px;
-  display: grid;
-  gap: 12px;
-}
-
-.paperFigure figcaption {
-  font-size: 13px;
   color: var(--muted);
 }
 
@@ -420,21 +339,13 @@ h3 {
 
 @media (max-width: 1120px) {
   .heroGrid,
-  .paperGrid,
   .copyGrid,
-  .termGrid,
-  .valueGrid,
-  .repoGrid,
-  .paperMeta {
+  .repoList li {
     grid-template-columns: 1fr;
   }
 
   h1 {
     font-size: 44px;
-  }
-
-  .pipeline {
-    grid-template-columns: 1fr;
   }
 
   .headerRow,
@@ -464,9 +375,5 @@ h3 {
 
   .lede {
     font-size: 16px;
-  }
-
-  .repoCard {
-    grid-template-columns: 1fr;
   }
 }
